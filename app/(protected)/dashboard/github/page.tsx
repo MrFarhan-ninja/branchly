@@ -1,6 +1,6 @@
 import { requireAuth } from '@/features/auth/actions';
 import { DashboardHeader } from '@/features/dashboard/components/dashboard-header';
-//import { GithubConnectCard } from '@/features/github/components/github-connect-card';
+import { GithubConnectCard } from '@/features/github/components/github-connect-card';
 import { getInstallationStatus } from '@/features/github/servers/installation';
 import { Metadata } from 'next';
 import React from 'react'
@@ -22,7 +22,7 @@ const DashboardGithubPage = async() => {
     title="GitHub App"
     description="Install or disconnect the reviewer app on your GitHub account."
   />
-  {/* /<GithubConnectCard userId={session.user.id} installation={installation} /> */}
+  /<GithubConnectCard userId={session.user.id} installation={installation} />
   </>
   )
 }

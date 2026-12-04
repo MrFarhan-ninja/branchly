@@ -18,9 +18,11 @@ export function getGithubApp(){
 }
 
 export function getGithubInstallUrl(userId: string) {
-    const url = new URL(`https://github.com/apps/branchly-pro/installations/new`);
+    const url = new URL(`https://github.com/apps/branchly-pr/installations/new`);
     // `state` round-trips through GitHub so we can link the installation to this user.
     url.searchParams.set("state", userId);
+
+     //console.log("GitHub Installation URL:", url.toString());
     return url.toString();
   }
   

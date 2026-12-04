@@ -73,15 +73,17 @@ function ConnectedActions() {
 
 function DisconnectedActions({ installUrl }: { installUrl: string }) {
     return (
-        <Button
-            nativeButton={false}
-            render={<a href={installUrl} />}
-            className={statusButtonClass.success}
+        <a
+            href={installUrl}
+            className={cn(
+                "inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                statusButtonClass.success
+            )}
         >
             <GithubLogo />
             Install GitHub App
             <ArrowSquareOut className="size-3 opacity-80" />
-        </Button>
+        </a>
     );
 }
 
