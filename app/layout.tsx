@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Raleway } from "next/font/google";
+import { Geist, Geist_Mono, Oxanium } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/provider/theme-provider";
+import { QueryClient } from "@tanstack/react-query";
 import { QueryProvider } from "@/components/provider/query-provider";
+import { Toaster } from "@/components/ui/sonner";
 
-const raleway = Raleway({subsets:['latin'],variable:'--font-sans'});
+const oxanium = Oxanium({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,21 +32,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", oxanium.variable)}
       suppressHydrationWarning
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", raleway.variable)}
     >
       <body className="min-h-full flex flex-col">
         <QueryProvider>
-        <ThemeProvider
+          <ThemeProvider
             attribute="class"
-            defaultTheme="light"
+            defaultTheme="dark"
             enableSystem
             disableTransitionOnChange
           >
-            {children}
-          </ThemeProvider>
-          </QueryProvider>
-        
+        {children}
+        <Toaster/>
+        </ThemeProvider>
+        </QueryProvider>
         </body>
     </html>
   );
