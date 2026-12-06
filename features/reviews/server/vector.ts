@@ -14,13 +14,13 @@ export async function saveChunksToPinecone(
     const index = getPineconeIndex();
 
     const records = chunks.map((chunk) => ({
-        id: chunk.id,
-        text: chunk.text,
+        _id: chunk.id,
+        chunk_text: chunk.text,
         filePath: chunk.filePath,
     }));
 
     // namespace() scopes vectors so this PR never mixes with repo-wide sync data
-    await index.namespace(namespace).upsertRecords({ records });
+    await index.namespace(namespace).documents.upsert({ documents: records });
 }
 
 

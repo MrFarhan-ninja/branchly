@@ -126,11 +126,20 @@ export function buildRepoNamespace(repoFullName: string) {
   
       const records = batch.map((chunk) => ({
         _id: chunk.id,
-        text: chunk.text,
+        chunk_text: chunk.text,
         filePath: chunk.filePath,
       }));
   
       await index.namespace(namespace).documents.upsert({ documents: records });
+
+      console.log(
+  batch.map((chunk) => ({
+    id: chunk.id,
+    filePath: chunk.filePath,
+    textLength: chunk.text?.length,
+    textPreview: chunk.text?.slice(0, 100),
+  }))
+);
     }
   }
 
